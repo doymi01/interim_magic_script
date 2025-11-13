@@ -3,11 +3,11 @@ requires = ["setuptools>=65", "setuptools_scm[toml]>=6.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "test_lib"
+name = "splunk_ps_tools"
 authors = [
     {name = "Michael Doyle", email = "doymi01@gmail.com"},
 ]
-description = "The Magic Script"
+description = "The Magic Script (Legacy version)"
 requires-python = ">=3.9"
 dependencies = [
     "chardet",
@@ -21,10 +21,10 @@ dynamic = ["version", "readme"]
 
 [project.optional-dependencies]
 prod = [
-    "doyles_sdk @ git+https://github.com/doymi01/DoylesSDK.git@release"
+    "doyles_sdk @ git+https://github.com/doymi01/DoylesSDK-dev.git@v1.0.0"
 ]
 dev = [
-  "doyles_sdk @ git+ssh://github.com/doymi01/DoylesSDK-dev.git@stable",
+  "doyles_sdk @ git+ssh://github.com/doymi01/DoylesSDK-dev.git@main",
   "pytest",
   "pytest-cov",
   "build"
@@ -43,7 +43,7 @@ filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.setuptools.packages.find]
 where = ["src"]  # list of folders that contain the packages (["."] by default)
-include = ["dummy_module*"]  # package names should match these glob patterns (["*"] by default)
+include = ["splunk_ps_tools*"]  # package names should match these glob patterns (["*"] by default)
 exclude = []  # exclude packages matching these glob patterns (empty by default)
 namespaces = true  # to disable scanning PEP 420 namespaces (true by default)
 
@@ -57,17 +57,17 @@ readme = {file = ["README.md"], content-type = "text/markdown"}
 write_to = "_version.py"
 tag_regex = "^v(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)$"
 git_describe_command = "git describe --dirty --tags --match v[0-9]*"
-fallback_version = "0.0.0"
+fallback_version = "0.9.15"
 
 [project.scripts]
 # magic = "magic_script.cli:main"
 
 [tool.pyright]
 venvPath = "."
-venv = ".venv"
-typeCheckingMode = "standard"
+venv = ".legacy"
+typeCheckingMode = "basic"
 include = ["src"]
 exclude = ["tests"]
-reportDeprecated = "none"
-reportAttributeAccessIssue = "information"
-reportOptionalSubscript = 'information'
+reportDeprecated = false
+reportAttributeAccessIssue = false
+reportOptionalSubscript = false
