@@ -59,9 +59,6 @@ tag_regex = "^v(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)$"
 git_describe_command = "git describe --dirty --tags --match v[0-9]*"
 fallback_version = "0.9.15"
 
-[project.scripts]
-# magic = "magic_script.cli:main"
-
 [tool.pyright]
 venvPath = "."
 venv = ".legacy"
@@ -71,3 +68,9 @@ exclude = ["tests"]
 reportDeprecated = false
 reportAttributeAccessIssue = false
 reportOptionalSubscript = false
+
+[project.scripts]
+prepare-diag = "splunk_ps_tools.magic_script._cli.prepare:cli"
+process-diag = "splunk_ps_tools.magic_script._cli.process:cli"
+magic-prep = "splunk_ps_tools.magic_script._cli.prepare:cli"
+magic = "splunk_ps_tools.magic_script._cli.process:cli"
